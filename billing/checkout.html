@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+    .checkout-container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .summary {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="checkout-container">
+  <h2>Checkout</h2>
+
+  <div class="summary">
+    <p><strong>Name:</strong> <span id="cName"></span></p>
+    <p><strong>Phone:</strong> <span id="cPhone"></span></p>
+    <p><strong>Address:</strong> <span id="cAddress"></span></p>
+    <hr>
+    <p><strong>Total Amount:</strong> Rs. 490</p>
+  </div>
+
+ <button onclick="placeOrder()">Place Order</button>
+
+<script>
+function placeOrder() {
+  const name = localStorage.getItem("name");
+  const phone = localStorage.getItem("phone");
+  const address = localStorage.getItem("address");
+  const total = "490";
+
+  // ---------- WHATSAPP MESSAGE ----------
+  const whatsappNumber = "923272048404"; // apna number without +
+  const waMessage =
+`NEW ORDER
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+Total: Rs ${total}`;
+
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(waMessage),
+    "_blank"
+  );
+
+  // ---------- EMAIL (EmailJS) ----------
+  emailjs.send("service_xxxxx", "template_xxxxx", {
+    name: name,
+    phone: phone,
+    email: email,
+    address: address,
+    total: total
+  })
+  .then(() => {
+    alert("Order placed ✅ WhatsApp + Email sent");
+    localStorage.clear();
+  })
+  .catch(() => {
+    alert("Order placed but email failed ❌");
+  });
+}
+</script>
+
+<script>
+  const animatedItems = document.querySelectorAll(".animate");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  animatedItems.forEach((item) => observer.observe(item));
+</script>
+
+
+</body>
+</html>
